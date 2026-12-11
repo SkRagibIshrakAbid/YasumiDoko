@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>YasumiDoko — When is my next day off?</title>
+    <meta name="description" content="Countdown to your next day off. YasumiDoko tracks your weekend and public holidays in any timezone, with weather for your days off and a daily dose of motivation." />
+    <meta name="theme-color" content="#14123a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#dbe8ff" media="(prefers-color-scheme: light)" />
+    <meta property="og:title" content="YasumiDoko — When is my next day off?" />
+    <meta property="og:description" content="A live countdown to your weekend and public holidays, in any timezone." />
+    <meta property="og:image" content="icon-512.png" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <script>
+      // Apply the saved theme before first paint so there is no flash of the wrong theme.
+      try {
+        var s = JSON.parse(localStorage.getItem('yasumidoko:settings:v1') || '{}')
+        var t = s.theme || 'auto'
+        if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>YasumiDoko needs JavaScript to count down to your weekend.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

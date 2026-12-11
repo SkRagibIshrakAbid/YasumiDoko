@@ -1,56 +1,74 @@
-# YasumiDoko
+# YasumiDoko 休みどこ？
 
-Yasumi Doko is a web application designed to help users stay motivated and track the days left until the weekend. Users can customize their experience by setting their timezone, language preference, and selecting their weekend days. The application provides dynamic date and time display adjusted to the user's timezone, along with motivational quotes tailored to their chosen language.
+**When is my next day off?** YasumiDoko is a live countdown to your weekend and public holidays, in any timezone, with the weather for your days off and a small daily dose of motivation.
+
+> v2 is a complete rewrite of the original PHP site as a Vue 3 single-page app. It needs no server and runs on any static host.
 
 ## Features
 
-- **Dynamic Date, Time, and Weather Display**: Users can view the current date, time, and weather forecast for their location.
-- **Customizable Preferences**: Users can set their timezone, language, and select their preferred weekend days for accurate tracking.
-- **Motivational Quotes**: Daily motivational quotes are provided based on the user's selected language, encouraging positivity and productivity.
-- **Responsive Design**: The application is responsive and adapts to different screen sizes for optimal user experience.
+- **Live countdown** to the next day off, down to the second, with a progress bar through your work stretch. On a day off it flips to "back to work in…", and confetti marks the moment the weekend starts.
+- **Any weekend.** Choose any combination of weekend days (Sat + Sun, Fri + Sat, Sunday only…).
+- **Public holidays count as days off.** Consecutive days off merge into one break (e.g. "5-day break" for Japan's Silver Week).
+  - 🇯🇵 **Japan** is computed locally from the Act on National Holidays, including equinoxes, Happy Mondays, substitute holidays (振替休日) and citizens' holidays (国民の休日). It works offline for any year.
+  - **100+ other countries** come from the free [Nager.Date](https://date.nager.at) API and are cached locally.
+- **Next long weekend** finder and an upcoming-holidays list.
+- **Weather for your days off** from [Open-Meteo](https://open-meteo.com): current conditions plus the forecast for each day off in the next two weeks. The location comes from your timezone automatically, or you can search a city or use your device location. °C or °F.
+- **This-week strip** showing today, weekend days and holidays at a glance.
+- **Daily motivation**: a quote picked for each weekday in English and Japanese, with copy and share buttons.
+- **English and 日本語** UI with localised dates, weekdays and holiday names.
+- **Dark, light and auto themes**, a glassmorphism design, and the original constellation background, now DPR-aware and paused when the tab is hidden.
+- **Installable PWA** that works offline.
+- **Accessible**: keyboard shortcuts (`,` settings · `T` theme · `Q` new quote), a native `<dialog>` settings drawer with focus trapping, and support for `prefers-reduced-motion`.
+- **Settings save automatically** to `localStorage`. Preferences from the old PHP version's cookies are migrated on first visit.
 
-## Try it out
+## Getting started
 
-Live at: http://yasumidoko.free.nf
-
-## Installation
-
-To run Yasumi Doko locally, follow these steps:
-
-1. Clone the repository to your local machine:
+Requires Node.js 20+.
 
 ```bash
-git clone https://github.com/SkRagibIshrakAbid/YasumiDoko
+npm install
+npm run dev        # http://localhost:5173
 ```
 
-2. Serve the application using a local server environment such as XAMPP, WAMP, or any other PHP-supported server.
+| Script              | What it does                                  |
+| ------------------- | --------------------------------------------- |
+| `npm run dev`       | Start the Vite dev server with hot reload     |
+| `npm run build`     | Type-check and build to `dist/`               |
+| `npm run preview`   | Serve the production build locally            |
+| `npm test`          | Run the unit tests (Vitest)                   |
+| `npm run typecheck` | Type-check with `vue-tsc`                     |
 
-3. Access the application through your web browser, typically via `http://localhost/YasumiDoko`.
+## Deploying
 
-## Usage
+`npm run build` outputs a fully static site to `dist/`. The build uses relative asset paths, so you can upload `dist/` to any static host or sub-path: GitHub Pages, Netlify, Cloudflare Pages, or a shared host like the old free.nf site.
 
-1. **Set Preferences**: Upon visiting the site, users can set their timezone, language, and select their preferred weekend days using the provided dropdown menus.
-2. **Save Preferences**: After making selections, users can click the "Save Preferences" button to apply changes.
-3. **Stay Motivated**: Users will see the current date, time, and weather forecast, along with a motivational quote relevant to the day of the week and their chosen language.
-4. **Track Weekend**: The application calculates and displays the number of days left until the weekend based on the user's selected weekend days.
+## Project structure
 
-## Technologies Used
+```
+src/
+  App.vue                 Page layout, shortcuts, title, celebrations
+  components/             CountdownHero, WeekStrip, WeatherCard, HolidaysCard,
+                          QuoteCard, SettingsDrawer, ParticleField, ConfettiBurst…
+  composables/            useSettings (persisted), useNow (shared clock),
+                          useHolidays, useWeather, useTheme
+  lib/
+    time.ts               Timezone/DST-safe calendar maths (no date library)
+    weekend.ts            Next day off, day-off stretches, long weekends
+    holidays/             Japan rules engine + Nager.Date client
+    weather.ts            Open-Meteo forecast and geocoding
+  i18n/                   en / ja messages (type-checked for missing keys)
+  data/quotes.ts          Quotes for each weekday
+```
 
-- **PHP**: Server-side scripting language for handling user preferences and generating dynamic content.
-- **JavaScript**: Enables client-side interactivity, including updating the clock, generating random emojis, and handling preference saving.
-- **HTML/CSS**: Provides the structure and styling for the web application, ensuring a user-friendly interface.
-- **DateTime API**: Utilized for timezone handling, date/time formatting, and weather widget integration.
-- **Cookies**: Store user preferences for a personalized experience across sessions.
+## Tech
 
-## Contributing
+Vue 3 (`<script setup>` + TypeScript), Vite, vite-plugin-pwa, Vitest, Inter Variable. No UI framework, no date library, and no API keys.
 
-Contributions to Yasumi Doko are welcome! If you'd like to contribute, please fork the repository, make your changes, and submit a pull request. Ensure to follow the project's coding standards and guidelines.
+## Credits
 
-## Acknowledgements
-
-- Weather widget provided by [OneWeather](https://oneweather.org/).
-- Motivational quotes sourced from various sources to inspire users daily.
+- Weather by [Open-Meteo](https://open-meteo.com) (CC BY 4.0)
+- Holidays for countries other than Japan by [Nager.Date](https://date.nager.at)
 
 ---
 
-Feel free to explore Yasumi Doko, customize it to your needs, and share your feedback or suggestions for improvement. Stay motivated and make the most out of every day! 🚀
+Made by [Sk Ragib Ishrak Abid](https://github.com/SkRagibIshrakAbid).
